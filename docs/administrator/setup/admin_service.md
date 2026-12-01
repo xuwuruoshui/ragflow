@@ -75,12 +75,12 @@ For the Go deployment, use `docker/docker-compose.yml` and its `.env` file. The 
 docker compose --env-file docker/.env -f docker/docker-compose.yml --profile cpu up -d
 ```
 
-Before first startup, replace `ADMIN_DEFAULT_PASSWORD` in `docker/.env` with a
-deployment-specific secret when the Admin Service is reachable by other hosts.
-The checked-in value is `admin`. The Go Compose deployment publishes the Admin
-Service on host port `9381` by default, so restrict that port to trusted
-administrators. Changing the password setting after the first superuser has
-been created does not change the account password.
+Compose creates the first superuser as `talent-ops@talent.com` and saves its
+generated password to `docker/ragflow-logs/admin_bootstrap_password.txt`.
+To choose a different login or initial password, set `DEFAULT_SUPERUSER_EMAIL`
+or `DEFAULT_SUPERUSER_PASSWORD` in `docker/.env` before initialization. To
+change an existing superuser's password, use the Admin CLI. Restrict access to
+the published Admin port `9381` to trusted administrators.
 
 The API server is published on host port `9380` by default. Use
 `ADMIN_SVR_HTTP_PORT` and `SVR_HTTP_PORT` to change the corresponding published

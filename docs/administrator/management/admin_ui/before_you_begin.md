@@ -19,20 +19,17 @@ Regular users do not need to enter the Admin UI when they use business features 
 ## Initial Administrator Account
 
 When the Admin service starts with `--init-superuser` and no superuser exists,
-it creates the administrator account `admin@ragflow.io`. The initial password
-comes from `DEFAULT_SUPERUSER_PASSWORD` or `ADMIN_DEFAULT_PASSWORD`; if neither
-is set, RAGFlow generates a random password and writes it to
+it uses the email in `DEFAULT_SUPERUSER_EMAIL`, which falls back to
+`admin@ragflow.io`. For the initial password, it uses
+`DEFAULT_SUPERUSER_PASSWORD` or `ADMIN_DEFAULT_PASSWORD` when configured.
+Otherwise, RAGFlow generates a random password and saves it to
 `logs/admin_bootstrap_password.txt`.
 
-The checked-in Docker configuration sets `ADMIN_DEFAULT_PASSWORD=admin`. If
-other hosts can reach the Admin Service, replace that value with a unique secret
-in `docker/.env` before the first startup, and restrict the published Admin port
-to trusted administrators. This setting only initializes the first
-superuser—it does not reset an existing account's password.
+The Docker Compose configuration uses `talent-ops@talent.com` and saves the
+generated password to `docker/ragflow-logs/admin_bootstrap_password.txt` on the
+host. To change an existing superuser's password, use the Admin CLI.
 
 This account is used to initialize the system and create subsequent administrator accounts. It is not recommended as a long-term shared daily operations account.
 
-If you used the sample `admin` password, change it immediately after login and
-create separate accounts for different administrators. In daily administration,
-grant the `Superuser` identity only to users who actually need Admin UI
-responsibilities.
+Create separate accounts for different administrators. In daily administration,
+grant the `Superuser` identity only to users who need Admin UI access.
