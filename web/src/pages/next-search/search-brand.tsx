@@ -14,60 +14,18 @@
  *  limitations under the License.
  */
 
-import { useFetchTokenListBeforeOtherStep } from '@/components/embed-dialog/use-show-embed-dialog';
-import { Button } from '@/components/ui/button';
 import { platformIcon } from '@/conf.json';
-import { SharedFrom } from '@/constants/chat';
-import { Routes } from '@/routes';
-import { Send } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useFetchSearchDetail } from '../next-searches/hooks';
-import EmbedAppModal from './embed-app-modal';
 
-function EmbedIcon() {
-  const [openEmbed, setOpenEmbed] = useState(false);
-  const { beta, handleOperate } = useFetchTokenListBeforeOtherStep();
-
-  const { data: SearchData } = useFetchSearchDetail();
-
-  return (
-    <>
-      <Button
-        variant={'outline'}
-        onClick={() => {
-          handleOperate().then((res) => {
-            if (res) {
-              setOpenEmbed(!openEmbed);
-            }
-          });
-        }}
-      >
-        <Send />
-      </Button>
-      <EmbedAppModal
-        open={openEmbed}
-        setOpen={setOpenEmbed}
-        url={Routes.SearchShare}
-        token={SearchData?.id as string}
-        from={SharedFrom.Search}
-        beta={beta}
-      />
-    </>
-  );
-}
-
-/** 在搜索页显示平台品牌，并沿用独立的分享入口。 */
+/** 在公开分享页展示平台品牌，搜索结果页可点击标题返回搜索首页。 */
 export function SearchBrand({
   onClick,
-  showEmbedIcon = true,
 }: {
   onClick?: React.MouseEventHandler<HTMLHeadingElement>;
-  showEmbedIcon?: boolean;
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex gap-4 items-center">
+    <div className="flex items-center gap-4">
       <h1
         onClick={onClick}
         className="flex min-w-0 items-center gap-3 text-2xl font-bold text-text-primary sm:text-4xl"
@@ -75,7 +33,6 @@ export function SearchBrand({
         <img src={platformIcon} alt="" className="size-9 shrink-0 sm:size-10" />
         {t('common.platformName')}
       </h1>
-      {showEmbedIcon && <EmbedIcon></EmbedIcon>}
     </div>
   );
 }

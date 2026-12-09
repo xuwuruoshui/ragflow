@@ -30,6 +30,7 @@ export default {
       next: 'Keyingi',
       create: 'Yaratish',
       edit: 'Tahrirlash',
+      configuration: 'Sozlamalar',
       upload: 'Yuklash',
       english: 'Ingliz tili',
       portugueseBr: 'Portugal tili (Braziliya)',
@@ -385,7 +386,6 @@ export default {
       },
       sideBar: {
         messages: 'Xabarlar',
-        configuration: 'Sozlamalar',
       },
     },
     knowledgeList: {
@@ -532,14 +532,13 @@ export default {
       chunkMethodTab: 'Bo‘laklash usuli',
       testResults: 'Natijalar',
       testSetting: 'Sozlash',
-      retrievalTesting: 'Qidiruv testi',
+      retrievalTesting: 'Qidiruv',
       retrievalTestingDescription:
         'Platforma LLM uchun mo‘ljallangan kontentni qaytarib olishini tekshirish uchun qidiruv testini o‘tkazing.',
       Parse: 'Tahlil qilish',
       dataset: 'Ma’lumotlar to‘plami',
-      testing: 'Qidiruv testi',
+      testing: 'Qidiruv',
       files: 'fayl',
-      configuration: 'Sozlamalar',
       nextConfiguration: 'Ma’lumotlar to‘plami sozlamalari',
       knowledgeGraph: 'Bilimlar grafi',
       compilation: 'Kompilyatsiya',
@@ -611,10 +610,6 @@ export default {
       layoutRecognize: 'PDF parseri',
       layoutRecognizeTip:
         'PDF maketini tahlil qilish uchun vizual modeldan foydalanib, hujjat sarlavhalari, matn bloklari, rasmlari va jadvallarini aniq joylashtiradi. Naive varianti tanlansa, PDFdan faqat oddiy matn olinadi. E’tibor bering, bu variant hozircha FAQAT PDF hujjatlari uchun ishlaydi.',
-      taskPageSize: 'Vazifa sahifa hajmi',
-      taskPageSizeMessage: 'Iltimos, vazifa sahifa hajmini kiriting!',
-      taskPageSizeTip:
-        'Maketni aniqlash paytida PDF fayli bo‘laklarga bo‘linadi va qayta ishlash tezligini oshirish uchun parallel qayta ishlanadi. Bu parametr har bir bo‘lak hajmini belgilaydi. Kattaroq bo‘lak hajmi sahifalar orasidagi uzluksiz matnni bo‘lib yuborish ehtimolini kamaytiradi.',
       addPage: 'Sahifa qo‘shish',
       greaterThan: 'Joriy qiymat "gacha" qiymatidan katta bo‘lishi kerak!',
       greaterThanPrevious:
@@ -646,9 +641,6 @@ export default {
       delimiterPreviewEmpty:
         'Ajratgichlar yo‘q — matn faqat hajm bo‘yicha bo‘laklanadi.',
       delimiterPreviewCount: '({{count}})',
-      html4excel: 'Excel’dan HTML’ga',
-      html4excelTip:
-        'Umumiy bo‘laklash usuli bilan ishlatiladi. O‘chirilganda, to‘plamdagi elektron jadvallar (XLSX yoki XLS (Excel 97-2003)) kalit-qiymat juftliklariga tahlil qilinadi. Yoqilganda, ular HTML jadvallarga tahlil qilinadi va agar original jadval 12 qatordan ko‘p bo‘lsa, har 12 qatorda bo‘linadi.',
       autoKeywords: 'Ajratib olinadigan kalit so‘zlar soni',
       autoKeywordsTip:
         'Har bir bo‘lak uchun N ta kalit so‘zni avtomatik ajratib olib, ushbu kalit so‘zlarni o‘z ichiga olgan so‘rovlar uchun ularning reytingini oshiradi. ‘Sozlash’da belgilangan indekslash modeli tomonidan qo‘shimcha tokenlar sarflanishini yodda tuting. Bo‘lak uchun qo‘shilgan kalit so‘zlarni bo‘laklar ro‘yxatidan tekshirishingiz yoki yangilashingiz mumkin.',
@@ -959,7 +951,6 @@ export default {
         knowledge_graph: 'Bilimlar grafi',
         mind_map: 'On’a xaritasi',
         page_index: 'Sahifa indeksi',
-        timeline: 'Vaqt chizig‘i',
         tree: 'Daraxt',
         raptor: 'RAPTOR',
       },
@@ -1262,17 +1253,6 @@ export default {
       dataSourceFieldClientSecret: 'Client Secret',
       dataSourceFieldFolderPathOptional: 'Papka yo‘li',
       dataSourceFieldBatchSize: 'Partiya hajmi',
-      dataSourceFieldFeishuAppId: 'Feishu app ID',
-      dataSourceFieldFeishuAppSecret: 'Feishu app kaliti (secret)',
-      dataSourceFieldWikiSpaceId: 'Wiki maydon ID',
-      dataSourceFieldRootNodeToken: 'Wiki ildiz tugmasi tokeni',
-      dataSourceFieldIncludeExtensions: 'Ruxsat etilgan fayl kengaytmalari',
-      dataSourceFieldIncludeKeywords: 'Majburiy fayl nomi kalit so‘zlari',
-      dataSourceFieldExcludeKeywords:
-        'Istisno qilinadigan fayl nomi kalit so‘zlari',
-      dataSourceFieldMaxFileSizeBytes: 'Maksimal fayl hajmi (bayt)',
-      dataSourceValidationFeishuBatchSize:
-        'Partiya hajmi 1 dan 10 gacha bo‘lishi kerak',
       dataSourceFieldMailFolder: 'Pochta papkasi',
       dataSourceFieldMailboxUserIds: 'Pochta qutilari foydalanuvchi ID’lari',
       dataSourceFieldInstanceUrl: 'Instansiya URL',
@@ -1547,8 +1527,6 @@ export default {
         'Bilim olish uchun Notion’dan sahifa va ma’lumotlar bazalarini sinxronlang.',
       google_driveDescription:
         'Google Drive’ingizni OAuth orqali ulang va aniq papkalar yoki drivelarni sinxronlang.',
-      feishu_wikiDescription:
-        'Feishu Wiki subtreesidan yuklab olinadigan fayl tugmalarini sinxronlash.',
       gmailDescription:
         'Email sinxronlash uchun Gmail’ingizni OAuth orqali ulang.',
       webdavDescription:
@@ -1659,8 +1637,6 @@ export default {
         'Olish uchun GitHub’dan pull request va issue’larni sinxronlang.',
       airtableDescription:
         'Airtable’ga ulaning va belgilangan workspace’dagi aniq jadvaldan fayllarni sinxronlang.',
-      dingtalkAITableDescription:
-        'Dingtalk AI Table’ga ulaning va aniq jadvaldan yozuvlarni sinxronlang.',
       gitlabDescription:
         'GitLab’ni ulab, repositorylar, issue’lar, merge requestlar va tegishli hujjatlarni sinxronlang.',
       asanaDescription:
@@ -2011,14 +1987,6 @@ export default {
       apiKeyTip:
         'API Key mos LLM provayderida ro‘yxatdan o‘tish orqali olinishi mumkin.',
       aimlapiGetKey: 'API kalitini olish',
-      aimlapiCheckStatus: 'Holatni tekshirish',
-      aimlapiAwaitingConsent: 'AI/ML API oynasida tasdiqlanishi kutilmoqda…',
-      aimlapiKeyAdded: 'AI/ML API kalitingiz yaratildi va yuqorida qo‘shildi.',
-      aimlapiAuthDenied: 'Ruxsat rad etildi. Iltimos, qayta urinib ko‘ring.',
-      aimlapiAuthExpired:
-        'So‘rov muddati tugadi. Iltimos, qayta urinib ko‘ring.',
-      aimlapiAuthFailed:
-        'Kirish amalga oshmadi. Iltimos, qayta urinib ko‘ring.',
       showMoreModels: 'Modellarni ko‘rish',
       hideModels: 'Modellarni yashirish',
       baseUrl: 'Base URL',
@@ -2410,12 +2378,10 @@ export default {
       navTree: 'Daraxt/PageIndex',
       graph: 'Graf',
       structureMindmap: 'On’a xaritasi',
-      structureTimeline: 'Vaqt chizig‘i',
       noWikiPages: 'Hozircha wiki yo‘q',
       noSkills: 'Hozircha ko‘nikmalar yo‘q',
       noStructureGraph: 'Hozircha graf yo‘q',
       noStructureMindmap: 'Hozircha on’a xaritasi yo‘q',
-      noStructureTimeline: 'Hozircha vaqt chizig‘i yo‘q',
       contents: 'Mundarija',
       topics: 'Mavzular',
       searchEntity: 'Obyektni qidirish',
@@ -2562,13 +2528,6 @@ export default {
     },
     flow: {
       exportCurrentPage: 'Joriy sahifani eksport qilish',
-      preprocess: {
-        preprocess: 'Oldindan qayta ishlash',
-        mainContent: 'Asosiy kontent',
-        abstract: 'Annotatsiya',
-        author: 'Muallif',
-        sectionTitle: 'Bo‘lim sarlavhasi',
-      },
       tags: 'Teglar',
       agentCategory: 'Canvas toifasi',
       editTags: 'Teglarni tahrirlash',
@@ -2682,9 +2641,6 @@ export default {
       oneChunkTitle: 'Eslatma',
       oneChunkDescription:
         'Tahlil qilingan barcha bo‘limlar tartib bilan bitta bo‘lakka birlashtiriladi.',
-      flattenMediaToText: 'Vizual modelni o‘chirish',
-      flattenMediaToTextTip:
-        'Rasm va jadval bo‘limlarini oddiy matn sifatida qarab, vizual yaxshilashni o‘tkazib yuboradi.',
       enableChildrenDelimiters: 'Qidiruv uchun bola bo‘laklar ishlatiladi',
       merge: 'Birlashtirish',
       split: 'Bo‘lish',
@@ -2773,6 +2729,17 @@ export default {
         'LLMdan javoblar generatsiya qilishni so‘raydigan komponent. Prompt to‘g‘ri belgilanganiga ishonch hosil qiling.',
       categorizeDescription:
         'LLM yordamida foydalanuvchi kirishlarini oldindan belgilangan toifalarga tasniflaydigan komponent. Har bir toifa uchun nom, tavsif va misollarni, hamda mos keyingi komponentni belgilang.',
+      scoredSwitchQuestionRequired:
+        'Har bir qo‘shimcha savol uchun ko‘rsatma kerak',
+      scoredSwitchLevelMinimum: 'Kamida ikkita daraja qo‘shing',
+      scoredSwitchFieldMinimum: 'Kamida bitta maydon qo‘shing',
+      scoredSwitchFieldNameInvalid:
+        'Maydon nomi harf yoki pastki chiziq bilan boshlanishi kerak',
+      scoredSwitchListItemsRequired: 'Ro‘yxat uchun element turi kerak',
+      scoredSwitchEstimateBoundsRequired:
+        'Baholash uchun eng past va eng yuqori qiymat kerak',
+      scoredSwitchForecastRequired: 'Bashorat uchun ufqlik va oraliq kerak',
+      scoredSwitchDecimalsRange: 'O‘nliklar 0 dan 6 gacha bo‘lishi kerak',
       relevantDescription:
         'LLM yordamida yuqoridagi chiqish foydalanuvchining oxirgi so‘roviga tegishlimi yoki yo‘qligini baholaydigan komponent. Har bir hakamlik natijasi uchun keyingi komponentni belgilang.',
       rewriteQuestionDescription:
@@ -3203,8 +3170,6 @@ export default {
       optional: 'Ixtiyoriy',
       pasteFileLink: 'Fayl havolasini joylash',
       testRun: 'Sinov ishga tushirish',
-      debugRunLimits:
-        'Sinov ishga tushirish oqim xatosiz bajarilishini tekshiradi: PDF faqat birinchi 2 sahifani tahlil qiladi (boshqa formatlar barcha sahifalarni); bo‘laklagich tugun mavjud bo‘lsa, faqat birinchi 3 bo‘lak ko‘rsatiladi; bilim kompilyatori tuguni mavjud bo‘lsa, u faqat lokal ishlaydi va to‘plamni qayta qurish yoki bildirishnomani ishga tushirmaydi.',
       template: 'Shablon',
       templateDescription:
         'Boshqa komponentlar chiqishini formatlaydigan komponent.1. Jinja2 shablonlarini qo‘llab-quvvatlaydi, avval kirishni obyektga aylantiradi va so‘ngra shablonni render qiladi, 2. Shu bilan birga {parameter} satr almashtirishning original usulini saqlaydi',
@@ -3270,7 +3235,7 @@ export default {
       mergePath: 'Yo‘lni birlashtirish',
       mergePathTip:
         'Yoqilganda, o‘zgaruvchidan darhol keyingi nuqta qo‘shimchasi {node@result.name} kabi yo‘l so‘roviga birlashtiriladi.',
-      historyVersion: 'Versiyalar tarixi',
+      historyVersion: 'Versiyalar',
       version: {
         created: 'Yaratilgan',
         details: 'Versiya tafsilotlari',
@@ -3438,7 +3403,6 @@ export default {
       parserDescription:
         'Pastdagi qayta ishlash uchun fayllardan xom matn va struktura ajratib oladi.',
       tokenizer: 'Indekslashchi',
-      tokenizerRequired: 'Iltimos, avval Indekslashchi tugunini qo‘shing',
       nodeFormInvalid: 'Noto‘g‘ri sozlamalar, iltimos, avval tuzating',
       agentModelMissing: 'Model tanlanmagan, iltimos, avval birini tanlang',
       extractorModelMissing: 'Model tanlanmagan, iltimos, avval birini tanlang',
@@ -3481,7 +3445,7 @@ export default {
         'Bu chunker uchun qo‘shimcha sozlash talab etilmaydi.',
       pageChunkerDescription:
         'Bu chunker uchun qo‘shimcha sozlash talab etilmaydi.',
-      extractor: 'Transformer',
+      extractor: 'Extractor',
       extractorDescription:
         'LLM yordamida hujjat bo‘laklaridan tuzilgan tushunchalarni — xulosalar, tasniflar va h.k. — ajratib oladi.',
       compiler: 'Kompilyator',
@@ -3520,8 +3484,6 @@ export default {
       markdownImageResponseType: 'Markdown rasm javob turi',
       systemPromptPlaceholder:
         'Rasm tahlili uchun tizim promptini kiriting, bo‘sh bo‘lsa tizim standart qiymati ishlatiladi',
-      exportJson: 'JSON eksport',
-      viewResult: 'Natijani ko‘rish',
       running: 'Bajarilmoqda',
       summary: 'Xulosa',
       keywords: 'Avto kalit so‘zlar',

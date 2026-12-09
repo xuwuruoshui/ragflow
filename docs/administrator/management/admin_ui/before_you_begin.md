@@ -2,6 +2,9 @@
 sidebar_position: 1
 sidebar_label: Before You Begin
 title: Before You Begin
+sidebar_custom_props: {
+  categoryIcon: LucideInfo
+}
 ---
 
 # Before You Begin
@@ -18,11 +21,11 @@ Regular users do not need to enter the Admin UI when they use business features 
 
 ## Initial Administrator Account
 
-When the Admin service starts with `--init-superuser` and no superuser exists,
-it uses the email in `DEFAULT_SUPERUSER_EMAIL`, which falls back to
-`admin@ragflow.io`. For the initial password, it uses
-`DEFAULT_SUPERUSER_PASSWORD` or `ADMIN_DEFAULT_PASSWORD` when configured.
-Otherwise, RAGFlow generates a random password and saves it to
+The OSS server initializes the Admin service automatically. If no superuser
+exists, it uses the email in `DEFAULT_SUPERUSER_EMAIL`, which defaults to
+`admin@ragflow.io`. The initial password comes from `DEFAULT_SUPERUSER_PASSWORD`
+or `ADMIN_DEFAULT_PASSWORD`. If neither is set, RAGFlow generates a random
+password and writes it to
 `logs/admin_bootstrap_password.txt`.
 
 The Docker Compose configuration uses `talent-ops@talent.com` and saves the

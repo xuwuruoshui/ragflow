@@ -29,6 +29,7 @@ export default {
       next: 'Növbəti',
       create: 'Yarat',
       edit: 'Redaktə et',
+      configuration: 'Konfiqurasiya',
       upload: 'Yüklə',
       english: 'İngilis dili',
       portugueseBr: 'Portuqal dili (Braziliya)',
@@ -385,7 +386,6 @@ Nümunə: 1024 ölçülü vektor təsviri olan 1 KB-lıq mesaj ~9 KB yer tutur. 
       },
       sideBar: {
         messages: 'Mesajlar',
-        configuration: 'Konfiqurasiya',
       },
     },
     knowledgeList: {
@@ -527,14 +527,13 @@ Nümunə: 1024 ölçülü vektor təsviri olan 1 KB-lıq mesaj ~9 KB yer tutur. 
       chunkMethodTab: 'Fraqmentlərə bölmə üsulu',
       testResults: 'Nəticələr',
       testSetting: 'Parametr',
-      retrievalTesting: 'Axtarış sınağı',
+      retrievalTesting: 'Axtarış',
       retrievalTestingDescription:
         'platformanın LLM üçün nəzərdə tutulan məzmunu tapa bilib-bilmədiyini yoxlamaq üçün axtarış sınağı aparın.',
       Parse: 'Təhlil et',
       dataset: 'Verilənlər dəsti',
-      testing: 'Axtarış sınağı',
+      testing: 'Axtarış',
       files: 'Fayllar',
-      configuration: 'Konfiqurasiya',
       nextConfiguration: 'Verilənlər dəstinin konfiqurasiyası',
       knowledgeGraph: 'Bilik qrafı',
       compilation: 'Tərtib',
@@ -606,10 +605,6 @@ Nümunə: 1024 ölçülü vektor təsviri olan 1 KB-lıq mesaj ~9 KB yer tutur. 
       layoutRecognize: 'PDF parseri',
       layoutRecognizeTip:
         'Sənəd başlıqlarının, mətn bloklarının, şəkillərin və cədvəllərin yerini səmərəli şəkildə müəyyən etmək üçün PDF tərtibatının təhlilində vizual modeldən istifadə edin. Sadə seçim seçilərsə, PDF-dən yalnız adi mətn çıxarılacaq. Nəzərə alın ki, bu seçim hazırda YALNIZ PDF sənədləri üçün işləyir.',
-      taskPageSize: 'Tapşırıq üzrə səhifə sayı',
-      taskPageSizeMessage: 'Tapşırıq üzrə səhifə sayını daxil edin!',
-      taskPageSizeTip:
-        'Tərtibatın tanınması zamanı emal sürətini artırmaq üçün PDF faylı fraqmentlərə bölünür və paralel emal olunur. Bu parametr hər fraqmentin ölçüsünü təyin edir. Daha böyük fraqment ölçüsü ardıcıl mətnin səhifələr arasında bölünməsi ehtimalını azaldır.',
       addPage: 'Səhifə əlavə et',
       greaterThan: 'Cari dəyər son dəyərdən böyük olmalıdır!',
       greaterThanPrevious: 'Cari dəyər əvvəlki son dəyərdən böyük olmalıdır!',
@@ -641,9 +636,6 @@ Nümunə: 1024 ölçülü vektor təsviri olan 1 KB-lıq mesaj ~9 KB yer tutur. 
       delimiterPreviewEmpty:
         'Ayırıcı yoxdur — mətn yalnız ölçüsünə görə hissələrə bölünəcək.',
       delimiterPreviewCount: '({{count}})',
-      html4excel: 'Excel-dən HTML-ə',
-      html4excelTip:
-        'Ümumi hissələrə bölmə üsulu ilə istifadə edin. Söndürüldükdə verilənlər dəstindəki elektron cədvəllər (XLSX və ya XLS(Excel 97-2003)) açar-dəyər cütlərinə çevriləcək. Aktivləşdirildikdə isə HTML cədvəllərinə çevriləcək və ilkin cədvəldə 12-dən çox sətir varsa, hər 12 sətirdən bir bölünəcək.',
       autoKeywords: 'Çıxarılacaq açar sözlərin sayı',
       autoKeywordsTip:
         "Hər hissə üçün avtomatik olaraq N açar söz çıxarır ki, həmin sözləri ehtiva edən sorğularda hissələrin sıralamadakı yeri yüksəlsin. Nəzərə alın ki, 'Konfiqurasiya' bölməsində göstərilən indeksləşdirmə modeli əlavə tokenlər sərf edəcək. Hissəyə əlavə edilmiş açar sözləri hissələr siyahısından yoxlaya və ya yeniləyə bilərsiniz.",
@@ -1059,7 +1051,6 @@ Bu avtomatik etiketləmə funksiyası mövcud verilənlər dəstinə sahəyə ai
         knowledge_graph: 'Bilik qrafı',
         mind_map: 'Düşüncə xəritəsi',
         page_index: 'Səhifə indeksi',
-        timeline: 'Zaman xətti',
         tree: 'Ağac',
         raptor: 'RAPTOR',
       },
@@ -1372,16 +1363,6 @@ Bu avtomatik etiketləmə funksiyası mövcud verilənlər dəstinə sahəyə ai
       dataSourceFieldClientSecret: 'Müştəri sirri',
       dataSourceFieldFolderPathOptional: 'Qovluq yolu',
       dataSourceFieldBatchSize: 'Dəstə ölçüsü',
-      dataSourceFieldFeishuAppId: 'Feishu tətbiqinin ID-si',
-      dataSourceFieldFeishuAppSecret: 'Feishu tətbiqinin sirri',
-      dataSourceFieldWikiSpaceId: 'Viki sahəsinin ID-si',
-      dataSourceFieldRootNodeToken: 'Vikinin kök düyününün tokeni',
-      dataSourceFieldIncludeExtensions: 'İcazə verilən fayl genişlənmələri',
-      dataSourceFieldIncludeKeywords: 'Fayl adında tələb olunan açar sözlər',
-      dataSourceFieldExcludeKeywords: 'Fayl adında istisna edilən açar sözlər',
-      dataSourceFieldMaxFileSizeBytes: 'Maksimum fayl ölçüsü (bayt)',
-      dataSourceValidationFeishuBatchSize:
-        'Dəstə ölçüsü 1 ilə 10 arasında olmalıdır',
       dataSourceFieldMailFolder: 'Poçt qovluğu',
       dataSourceFieldMailboxUserIds: 'Poçt qutusu istifadəçilərinin ID-ləri',
       dataSourceFieldInstanceUrl: 'Nüsxənin URL-i',
@@ -1658,8 +1639,6 @@ Nümunə: Virtual host üslubu`,
         'Bilik axtarışı üçün Notion-dan səhifələri və verilənlər bazalarını sinxronlaşdırın.',
       google_driveDescription:
         'Google Drive hesabınızı OAuth vasitəsilə qoşun və müəyyən qovluqları və ya diskləri sinxronlaşdırın.',
-      feishu_wikiDescription:
-        'Feishu Wiki alt ağacından endirilə bilən fayl qovşaqlarını sinxronlaşdırın.',
       gmailDescription:
         'E-poçtları sinxronlaşdırmaq üçün Gmail hesabınızı OAuth vasitəsilə qoşun.',
       webdavDescription:
@@ -1770,8 +1749,6 @@ Nümunə: Virtual host üslubu`,
         'Axtarış üçün dəyişikliklərin qəbulu sorğularını və problemləri sinxronlaşdırmaq məqsədilə GitHub-u qoşun.',
       airtableDescription:
         'Airtable-a qoşulun və təyin edilmiş iş sahəsindəki müəyyən cədvəldən faylları sinxronlaşdırın.',
-      dingtalkAITableDescription:
-        'Dingtalk AI Table-a qoşulun və müəyyən cədvəldəki qeydləri sinxronlaşdırın.',
       gitlabDescription:
         'Repozitoriyaları, problemləri, birləşdirmə sorğularını və əlaqəli sənədləri sinxronlaşdırmaq üçün GitLab-ı qoşun.',
       asanaDescription:
@@ -2117,12 +2094,6 @@ Nümunə: Virtual host üslubu`,
       apiKeyTip:
         'Müvafiq LLM provayderində qeydiyyatdan keçməklə API açarını əldə edə bilərsiniz.',
       aimlapiGetKey: 'API açarı al',
-      aimlapiCheckStatus: 'Vəziyyəti yoxla',
-      aimlapiAwaitingConsent: 'AI/ML API pəncərəsində təsdiq gözlənilir…',
-      aimlapiKeyAdded: 'AI/ML API açarınız yaradıldı və yuxarıya əlavə edildi.',
-      aimlapiAuthDenied: 'İcazə verilmədi. Yenidən cəhd edin.',
-      aimlapiAuthExpired: 'Sorğunun vaxtı bitdi. Yenidən cəhd edin.',
-      aimlapiAuthFailed: 'Giriş alınmadı. Yenidən cəhd edin.',
       showMoreModels: 'Modellərə bax',
       hideModels: 'Modelləri gizlət',
       baseUrl: 'Baza URL-i',
@@ -2515,12 +2486,10 @@ Nümunə: Virtual host üslubu`,
       navTree: 'Ağac/PageIndex',
       graph: 'Qraf',
       structureMindmap: 'Zehin xəritəsi',
-      structureTimeline: 'Zaman zolağı',
       noWikiPages: 'Hələ viki yoxdur',
       noSkills: 'Hələ bacarıq yoxdur',
       noStructureGraph: 'Hələ qraf yoxdur',
       noStructureMindmap: 'Hələ zehin xəritəsi yoxdur',
-      noStructureTimeline: 'Hələ zaman zolağı yoxdur',
       contents: 'Naviqasiya',
       topics: 'Mövzular',
       searchEntity: 'Obyekt axtarışı',
@@ -2663,13 +2632,6 @@ Nümunə: Virtual host üslubu`,
     },
     flow: {
       exportCurrentPage: 'Cari səhifəni ixrac et',
-      preprocess: {
-        preprocess: 'İlkin emal',
-        mainContent: 'Əsas məzmun',
-        abstract: 'Xülasə',
-        author: 'Müəllif',
-        sectionTitle: 'Bölmə başlığı',
-      },
       tags: 'Etiketlər',
       agentCategory: 'Kətan kateqoriyası',
       editTags: 'Etiketləri redaktə et',
@@ -2782,9 +2744,6 @@ Nümunə: Virtual host üslubu`,
       oneChunkTitle: 'Qeyd',
       oneChunkDescription:
         'Təhlil edilmiş bütün bölmələr ardıcıllıqla bir hissədə birləşdiriləcək.',
-      flattenMediaToText: 'Görmə modelini söndür',
-      flattenMediaToTextTip:
-        'Şəkil və cədvəl bölmələrini adi mətn kimi qəbul edir və görmə modeli ilə təkmilləşdirməni ötürür.',
       enableChildrenDelimiters: 'Alt hissələr axtarış üçün istifadə olunur',
       merge: 'Birləşdir',
       split: 'Böl',
@@ -2881,6 +2840,16 @@ Nümunə: Virtual host üslubu`,
         'LLM-i cavab yaratmağa yönəldən komponent. Təlimatın düzgün təyin edildiyinə əmin olun.',
       categorizeDescription:
         'İstifadəçi girişlərini əvvəlcədən müəyyən edilmiş kateqoriyalara ayırmaq üçün LLM-dən istifadə edən komponent. Hər kateqoriya üçün ad, təsvir və nümunələri, həmçinin müvafiq növbəti komponenti göstərdiyinizə əmin olun.',
+      scoredSwitchQuestionRequired: 'Hər əlavə sual üçün təlimat lazımdır',
+      scoredSwitchLevelMinimum: 'Ən azı iki səviyyə əlavə edin',
+      scoredSwitchFieldMinimum: 'Ən azı bir sahə əlavə edin',
+      scoredSwitchFieldNameInvalid:
+        'Sahə adı hərf və ya alt xətt ilə başlamalıdır',
+      scoredSwitchListItemsRequired: 'Siyahı üçün element növü lazımdır',
+      scoredSwitchEstimateBoundsRequired:
+        'Qiymətləndirmə üçün minimum və maksimum lazımdır',
+      scoredSwitchForecastRequired: 'Proqnoz üçün üfüq və interval lazımdır',
+      scoredSwitchDecimalsRange: 'Onluqlar 0 ilə 6 arasında olmalıdır',
       relevantDescription:
         'Əvvəlki çıxışın istifadəçinin son sorğusuna uyğun olub-olmadığını qiymətləndirmək üçün LLM-dən istifadə edən komponent. Hər qiymətləndirmə nəticəsi üçün növbəti komponenti göstərdiyinizə əmin olun.',
       rewriteQuestionDescription:
@@ -3306,8 +3275,6 @@ Nümunə: Virtual host üslubu`,
       optional: 'İstəyə bağlı',
       pasteFileLink: 'Fayl keçidini yapışdır',
       testRun: 'Sınaq icrası',
-      debugRunLimits:
-        'Sazlama icrası axının xətasız işlədiyini yoxlayır: PDF faylının yalnız ilk 2 səhifəsi təhlil edilir (digər formatlarda bütün səhifələr təhlil edilir); hissələrə bölmə düyünü varsa, yalnız ilk 3 hissənin önbaxışı göstərilir; bilik tərtibi düyünü varsa, o, yalnız lokal olaraq işləyir və verilənlər dəstinin yenidən qurulmasını və ya bildiriş göndərilməsini başlatmır.',
       template: 'Şablon',
       templateDescription:
         'Digər komponentlərin çıxışını formatlaşdıran komponent. 1. Jinja2 şablonlarını dəstəkləyir, əvvəlcə girişi obyektə çevirir, sonra şablonu formalaşdırır. 2. Eyni zamanda, {parameter} sətrinin əvəzlənməsi ilə işləyən ilkin üsulu saxlayır',
@@ -3376,7 +3343,7 @@ Bu ayırıcı giriş mətnini bir neçə mətn hissəsinə bölmək üçün isti
       mergePath: 'Yolu birləşdir',
       mergePathTip:
         'Aktivləşdirildikdə, dəyişəndən dərhal sonra gələn nöqtə ilə başlayan şəkilçi yol sorğusuna birləşdirilir, məsələn, {node@result.name}.',
-      historyVersion: 'Versiya tarixçəsi',
+      historyVersion: 'Versiyalar',
       version: {
         created: 'Yaradılıb',
         details: 'Versiya təfərrüatları',
@@ -3545,7 +3512,6 @@ Bu proses sonrakı düyünlər üçün vahid konfiqurasiya yaratmaq məqsədilə
       parserDescription:
         'Sonrakı emal üçün fayllardan xam mətni və strukturu çıxarır.',
       tokenizer: 'İndeksləşdirici',
-      tokenizerRequired: 'Əvvəlcə indeksləşdirici düyününü əlavə edin',
       nodeFormInvalid: 'Parametrlər yanlışdır, əvvəlcə onları düzəldin',
       agentModelMissing: 'Model seçilməyib, əvvəlcə birini seçin',
       retrievalDatasetMissing:
@@ -3583,7 +3549,7 @@ Bu proses sonrakı düyünlər üçün vahid konfiqurasiya yaratmaq məqsədilə
         'Bu hissələrə bölücü üçün əlavə konfiqurasiya tələb olunmur.',
       pageChunkerDescription:
         'Bu hissələrə bölücü üçün əlavə konfiqurasiya tələb olunmur.',
-      extractor: 'Çevirici',
+      extractor: 'Çıxarıcı',
       extractorDescription:
         'Sənəd hissələrindən xülasələr, təsnifatlar və s. kimi strukturlaşdırılmış məlumatları çıxarmaq üçün LLM-dən istifadə edin.',
       compiler: 'Kompilyator',
@@ -3622,8 +3588,6 @@ Bu proses sonrakı düyünlər üçün vahid konfiqurasiya yaratmaq məqsədilə
       markdownImageResponseType: 'Markdown şəkil cavabının növü',
       systemPromptPlaceholder:
         'Şəkil təhlili üçün sistem təlimatını daxil edin; boş saxlanılarsa, sistemin standart dəyəri istifadə olunacaq',
-      exportJson: 'JSON ixrac et',
-      viewResult: 'Nəticəyə bax',
       running: 'İcra olunur',
       summary: 'Xülasə',
       keywords: 'Avtomatik açar sözlər',
