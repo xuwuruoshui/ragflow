@@ -96,6 +96,7 @@ func TestNormalizeQQBotTarget(t *testing.T) {
 	}
 }
 
+// TestQQBotSend 验证各类 QQ 会话的发送路径、消息格式和回复关联。
 func TestQQBotSend(t *testing.T) {
 	var requests []struct {
 		path          string
@@ -136,18 +137,20 @@ func TestQQBotSend(t *testing.T) {
 		TokenURL:     server.URL + "/token",
 	})
 	tests := []struct {
-		chatID   string
-		wantPath string
+		chatID       string
+		wantPath     string
+		wantMarkdown bool
 	}{
-		{chatID: "qqbot:c2c:user-1", wantPath: "/v2/users/user-1/messages"},
-		{chatID: "qqbot:group:group-1", wantPath: "/v2/groups/group-1/messages"},
+		{chatID: "qqbot:c2c:user-1", wantPath: "/v2/users/user-1/messages", wantMarkdown: true},
+		{chatID: "qqbot:group:group-1", wantPath: "/v2/groups/group-1/messages", wantMarkdown: true},
 		{chatID: "qqbot:dm:guild-1", wantPath: "/dms/guild-1/messages"},
 		{chatID: "qqbot:channel:channel-1", wantPath: "/channels/channel-1/messages"},
 	}
+	const answer = "## 回复\n\n- **事项**"
 	for _, tt := range tests {
 		if err := channel.Send(context.Background(), core.OutgoingMessage{
 			ChatID:           tt.chatID,
-			Text:             "answer",
+			Text:             answer,
 			ReplyToMessageID: "message-1",
 		}); err != nil {
 			t.Fatalf("Send(%q) error = %v", tt.chatID, err)
@@ -159,8 +162,16 @@ func TestQQBotSend(t *testing.T) {
 		if request.authorization != "QQBot token-1" {
 			t.Errorf("Authorization = %q, want QQBot token-1", request.authorization)
 		}
-		if request.body["content"] != "answer" || request.body["msg_id"] != "message-1" || request.body["msg_type"] != float64(0) {
-			t.Errorf("send body = %v", request.body)
+		if request.body["msg_id"] != "message-1" {
+			t.Errorf("Send(%q) msg_id = %v, want message-1", tt.chatID, request.body["msg_id"])
+		}
+		if tt.wantMarkdown {
+			markdown, _ := request.body["markdown"].(map[string]any)
+			if _, hasContent := request.body["content"]; request.body["msg_type"] != float64(2) || markdown["content"] != answer || hasContent {
+				t.Errorf("Send(%q) body = %v, want Markdown message", tt.chatID, request.body)
+			}
+		} else if _, hasMarkdown := request.body["markdown"]; request.body["msg_type"] != float64(0) || request.body["content"] != answer || hasMarkdown {
+			t.Errorf("Send(%q) body = %v, want text message", tt.chatID, request.body)
 		}
 		if sequence, ok := request.body["msg_seq"].(float64); !ok || sequence < 1 || sequence > 65535 {
 			t.Errorf("msg_seq = %v, want integer in [1, 65535]", request.body["msg_seq"])

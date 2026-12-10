@@ -165,12 +165,15 @@ func (c *qqBotChannel) Stop(ctx context.Context) error {
 	}
 }
 
+// Send 向 QQ 单聊、群聊或频道发送助手的回复。
 func (c *qqBotChannel) Send(ctx context.Context, msg core.OutgoingMessage) error {
+	// 1. 解析会话标识，确定收件方类型和 ID。
 	chatType, peerID := normalizeQQBotTarget(msg.ChatID)
 	if peerID == "" {
 		return errors.New("chat_id is required")
 	}
 
+	// 2. 获取访问令牌并选择该会话类型的发送接口。
 	token, err := c.getAccessToken(ctx)
 	if err != nil {
 		return err
@@ -188,11 +191,18 @@ func (c *qqBotChannel) Send(ctx context.Context, msg core.OutgoingMessage) error
 	default:
 		return fmt.Errorf("unsupported outbound chat type %q", chatType)
 	}
-	body := map[string]any{
-		"content":  msg.Text,
-		"msg_type": 0,
-		"msg_seq":  qqBotMessageSequence(),
+
+	// 3. 单聊和群聊支持自定义 Markdown。频道的 Markdown 需要额外开通，继续发送文本。
+	body := map[string]any{"msg_seq": qqBotMessageSequence()}
+	if chatType == "c2c" || chatType == "group" {
+		body["msg_type"] = 2
+		body["markdown"] = map[string]string{"content": msg.Text}
+	} else {
+		body["msg_type"] = 0
+		body["content"] = msg.Text
 	}
+
+	// 4. 附上原消息 ID 并发送回复。
 	if msg.ReplyToMessageID != "" {
 		body["msg_id"] = msg.ReplyToMessageID
 	}
